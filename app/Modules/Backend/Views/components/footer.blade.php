@@ -7,7 +7,7 @@
             @if(!empty($copy_right))
                 {{ get_translate($copy_right) }}
             @else
-                ©{{date('Y')}} WahyuTravel - All rights reserved.
+                ©{{date('Y')}} CahayaGlobalTravelindo - All rights reserved.
             @endif
         </p>
     </div>

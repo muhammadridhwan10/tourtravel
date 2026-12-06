@@ -10,7 +10,8 @@
     enqueue_scripts([
         'slick',
         'moment',
-        'daterangepicker'
+        'daterangepicker',
+        'match-height'
     ]);
 @endphp
 @section('content')
@@ -22,13 +23,15 @@
     @include('Frontend::services.car.items.recent')
     @include('Frontend::services.apartment.items.type')
     @include('Frontend::services.apartment.items.recent')
-    @include('Frontend::services.tour.items.type')
-    @include('Frontend::services.tour.items.recent')
     @include('Frontend::services.space.items.type')
     @include('Frontend::services.space.items.recent')
     @include('Frontend::services.beauty.items.type')
     @include('Frontend::services.beauty.items.recent')
-    @include('Frontend::page.home.destination')
+    @if(is_enable_service(GMZ_SERVICE_TOUR))
+        @include('Frontend::page.home.tour-landing')
+    @else
+        @include('Frontend::page.home.destination')
+    @endif
     @include('Frontend::page.home.testimonial')
     @include('Frontend::components.sections.blog')
 @stop

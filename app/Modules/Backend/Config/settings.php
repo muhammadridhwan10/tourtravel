@@ -59,7 +59,7 @@ return [
                                 'label' => ilangs('Site Name'),
                                 'type' => 'text',
                                 'layout' => 'col-12 col-md-8',
-                                'std' => 'WahyuTravel',
+                                'std' => 'Cahaya Global Travelindo',
                                 'break' => true,
                                 'translation' => true,
                                 'tab' => 'general'
@@ -186,10 +186,19 @@ return [
                             ],
                             [
                                 'id' => 'home_slider_text',
-                                'label' => ilangs('Text on slider'),
+                                'label' => ilangs('Title on slider'),
                                 'type' => 'text',
                                 'layout' => 'col-12 col-md-8',
-                                'std' => 'Experience the Extraordinary with WahyuTravel',
+                                'std' => 'Experience the Extraordinary with Cahaya Global Travelindo',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'home_page'
+                            ],
+                            [
+                                'id' => 'home_slider_subtext',
+                                'label' => ilangs('Subtitle on slider'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
                                 'break' => true,
                                 'translation' => true,
                                 'tab' => 'home_page'
@@ -200,6 +209,101 @@ return [
                                 'type' => 'gallery',
                                 'layout' => 'col-12 col-md-12',
                                 'break' => true,
+                                'tab' => 'home_page'
+                            ],
+                            [
+                                'id' => 'home_features',
+                                'type' => 'list_item',
+                                'label' => ilangs('Highlights below the slider'),
+                                'translation' => true,
+                                'binding' => 'title',
+                                'fields' => [
+                                    [
+                                        'id' => 'title',
+                                        'label' => ilangs('Title'),
+                                        'type' => 'text',
+                                        'layout' => 'col-12',
+                                        'translation' => true
+                                    ],
+                                    [
+                                        'id' => 'description',
+                                        'label' => ilangs('Description'),
+                                        'type' => 'text',
+                                        'layout' => 'col-12',
+                                        'translation' => true
+                                    ],
+                                    [
+                                        'id' => 'icon',
+                                        'label' => ilangs('Icon (Font Awesome class, e.g. fal fa-shield-check)'),
+                                        'type' => 'text',
+                                        'layout' => 'col-12',
+                                    ],
+                                ],
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'tab' => 'home_page'
+                            ],
+                            [
+                                'id' => 'home_categories_title',
+                                'label' => ilangs('Tour Categories Section Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'home_page'
+                            ],
+                            [
+                                'id' => 'home_categories_subtitle',
+                                'label' => ilangs('Tour Categories Section Subtitle'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'home_page'
+                            ],
+                            [
+                                'id' => 'home_domestic_title',
+                                'label' => ilangs('Domestic Tours Section Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'home_page'
+                            ],
+                            [
+                                'id' => 'home_international_title',
+                                'label' => ilangs('International Tours Section Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'home_page'
+                            ],
+                            [
+                                'id' => 'home_destination_title',
+                                'label' => ilangs('Destinations Section Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'home_page'
+                            ],
+                            [
+                                'id' => 'home_why_title',
+                                'label' => ilangs('Why Choose Us Section Title (items are taken from Pages > About Us)'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'home_page'
+                            ],
+                            [
+                                'id' => 'home_cta_text',
+                                'label' => ilangs('Closing Call To Action Text'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
                                 'tab' => 'home_page'
                             ],
                             [
@@ -292,6 +396,221 @@ return [
                         ]
                     ],
                     [
+                        'id' => 'about_page',
+                        'heading' => ilangs('About Us'),
+                        'fields' => [
+                            [
+                                'id' => 'about_link',
+                                'label' => '',
+                                'type' => 'link',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'std' => url('about-us'),
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_feature_image',
+                                'label' => ilangs('Banner Image (top of page)'),
+                                'type' => 'image',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_heading',
+                                'label' => ilangs('Page Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_subheading',
+                                'label' => ilangs('Subtitle'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_intro_title',
+                                'label' => ilangs('Introduction Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_content',
+                                'label' => ilangs('Introduction Content'),
+                                'type' => 'editor',
+                                'layout' => 'col-12 col-md-12',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_intro_image',
+                                'label' => ilangs('Introduction Image'),
+                                'type' => 'image',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_stats',
+                                'type' => 'list_item',
+                                'label' => ilangs('Highlight Numbers (e.g. 13+ / Tour Packages)'),
+                                'translation' => true,
+                                'binding' => 'label',
+                                'fields' => [
+                                    [
+                                        'id' => 'number',
+                                        'label' => ilangs('Number'),
+                                        'type' => 'text',
+                                        'layout' => 'col-12',
+                                    ],
+                                    [
+                                        'id' => 'label',
+                                        'label' => ilangs('Label'),
+                                        'type' => 'text',
+                                        'layout' => 'col-12',
+                                        'translation' => true
+                                    ],
+                                ],
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_vision_title',
+                                'label' => ilangs('Vision Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_vision',
+                                'label' => ilangs('Vision'),
+                                'type' => 'textarea',
+                                'rows' => 3,
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_mission_title',
+                                'label' => ilangs('Mission Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_mission',
+                                'label' => ilangs('Mission (one point per line)'),
+                                'type' => 'textarea',
+                                'rows' => 5,
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_services_title',
+                                'label' => ilangs('Services Section Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_services',
+                                'type' => 'list_item',
+                                'label' => ilangs('Our Services'),
+                                'translation' => true,
+                                'binding' => 'title',
+                                'fields' => [
+                                    [
+                                        'id' => 'title',
+                                        'label' => ilangs('Title'),
+                                        'type' => 'text',
+                                        'layout' => 'col-12',
+                                        'translation' => true
+                                    ],
+                                    [
+                                        'id' => 'description',
+                                        'label' => ilangs('Description'),
+                                        'type' => 'textarea',
+                                        'layout' => 'col-12',
+                                        'translation' => true
+                                    ],
+                                    [
+                                        'id' => 'icon',
+                                        'label' => ilangs('Icon (Font Awesome class, e.g. fal fa-plane)'),
+                                        'type' => 'text',
+                                        'layout' => 'col-12',
+                                    ],
+                                ],
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_why_title',
+                                'label' => ilangs('Why Choose Us Section Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_why',
+                                'type' => 'list_item',
+                                'label' => ilangs('Why Choose Us'),
+                                'translation' => true,
+                                'binding' => 'title',
+                                'fields' => [
+                                    [
+                                        'id' => 'title',
+                                        'label' => ilangs('Title'),
+                                        'type' => 'text',
+                                        'layout' => 'col-12',
+                                        'translation' => true
+                                    ],
+                                    [
+                                        'id' => 'description',
+                                        'label' => ilangs('Description'),
+                                        'type' => 'textarea',
+                                        'layout' => 'col-12',
+                                        'translation' => true
+                                    ],
+                                ],
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'tab' => 'about_page'
+                            ],
+                            [
+                                'id' => 'about_cta_text',
+                                'label' => ilangs('Closing Text (call to action)'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'about_page'
+                            ],
+                        ]
+                    ],
+                    [
                         'id' => 'contact_page',
                         'heading' => ilangs('Contact'),
                         'fields' => [
@@ -306,10 +625,28 @@ return [
                             ],
                             [
                                 'id' => 'contact_feature_image',
-                                'label' => ilangs('Feature Image On Contact Page'),
+                                'label' => ilangs('Banner Image On Contact Page'),
                                 'type' => 'image',
                                 'layout' => 'col-12 col-md-8',
                                 'break' => true,
+                                'tab' => 'contact_page'
+                            ],
+                            [
+                                'id' => 'contact_banner_title',
+                                'label' => ilangs('Banner Title'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
+                                'tab' => 'contact_page'
+                            ],
+                            [
+                                'id' => 'contact_banner_subtitle',
+                                'label' => ilangs('Banner Subtitle'),
+                                'type' => 'text',
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
+                                'translation' => true,
                                 'tab' => 'contact_page'
                             ],
                             [
@@ -333,11 +670,43 @@ return [
                             ],
                             [
                                 'id' => 'contact_address',
-                                'label' => ilangs('Address'),
+                                'label' => ilangs('Address (used when no office is added below)'),
                                 'type' => 'text',
                                 'layout' => 'col-12 col-md-8',
                                 'break' => true,
                                 'translation' => true,
+                                'tab' => 'contact_page'
+                            ],
+                            [
+                                'id' => 'contact_offices',
+                                'type' => 'list_item',
+                                'label' => ilangs('Office Addresses (shown on Contact page and footer)'),
+                                'translation' => true,
+                                'binding' => 'name',
+                                'fields' => [
+                                    [
+                                        'id' => 'name',
+                                        'label' => ilangs('Office Name'),
+                                        'type' => 'text',
+                                        'layout' => 'col-12',
+                                        'translation' => true
+                                    ],
+                                    [
+                                        'id' => 'address',
+                                        'label' => ilangs('Address'),
+                                        'type' => 'textarea',
+                                        'layout' => 'col-12',
+                                        'translation' => true
+                                    ],
+                                    [
+                                        'id' => 'map_query',
+                                        'label' => ilangs('Map: search text or "latitude,longitude" (empty = use the address)'),
+                                        'type' => 'text',
+                                        'layout' => 'col-12',
+                                    ],
+                                ],
+                                'layout' => 'col-12 col-md-8',
+                                'break' => true,
                                 'tab' => 'contact_page'
                             ],
                             [
@@ -358,7 +727,7 @@ return [
                             ],
                             [
                                 'id' => 'contact_map_lat',
-                                'label' => ilangs('Latitude'),
+                                'label' => ilangs('Map Latitude (only used when no office is added)'),
                                 'type' => 'text',
                                 'layout' => 'col-12 col-md-8',
                                 'break' => true,
@@ -366,7 +735,7 @@ return [
                             ],
                             [
                                 'id' => 'contact_map_lng',
-                                'label' => ilangs('Longitude'),
+                                'label' => ilangs('Map Longitude (only used when no office is added)'),
                                 'type' => 'text',
                                 'layout' => 'col-12 col-md-8',
                                 'break' => true,
@@ -608,7 +977,7 @@ return [
                     //             'label' => ilangs('Text on slider'),
                     //             'type' => 'text',
                     //             'layout' => 'col-12 col-md-8',
-                    //             'std' => 'Enjoy a great ride with WahyuTravel',
+                    //             'std' => 'Enjoy a great ride with Cahaya Global Travelindo',
                     //             'break' => true,
                     //             'translation' => true,
                     //             'tab' => 'hotel_service',
@@ -761,7 +1130,7 @@ return [
                     //             'label' => ilangs('Text on slider'),
                     //             'type' => 'text',
                     //             'layout' => 'col-12 col-md-8',
-                    //             'std' => 'Enjoy a great ride with WahyuTravel',
+                    //             'std' => 'Enjoy a great ride with Cahaya Global Travelindo',
                     //             'break' => true,
                     //             'translation' => true,
                     //             'tab' => 'apartment_service',
@@ -1219,7 +1588,7 @@ return [
                                 'label' => ilangs('Text on slider'),
                                 'type' => 'text',
                                 'layout' => 'col-12 col-md-8',
-                                'std' => 'Enjoy a great ride with WahyuTravel',
+                                'std' => 'Enjoy a great ride with Cahaya Global Travelindo',
                                 'break' => true,
                                 'translation' => true,
                                 'tab' => 'tour_service',

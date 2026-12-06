@@ -16,7 +16,7 @@
         <link rel="shortcut icon" type="image/png" href="{{ $favicon }}"/>
     @endif
 
-    <title>{{get_translate(get_option('site_name', 'WahyuTravel'))}} - @yield('title')</title>
+    <title>{{get_translate(get_option('site_name', 'Cahaya Global Travelindo'))}} - @yield('title')</title>
 
     @php admin_init_header(); @endphp
     {{--@stack('styles')--}}

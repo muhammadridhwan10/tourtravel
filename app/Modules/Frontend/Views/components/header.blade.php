@@ -6,7 +6,7 @@
  * Time: 16:21
  */
 $logo = get_logo();
-$site_name = get_translate(get_option('site_name', 'WahyuTravel'));
+$site_name = get_translate(get_option('site_name', 'Cahaya Global Travelindo'));
 $is_logged = is_user_login();
 ?>
 @include('Frontend::components.loader', ['page' => true])

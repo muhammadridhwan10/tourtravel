@@ -17,7 +17,7 @@
         if($page_title){
             $title_tag =  $page_title;
         }else{
-            $site_name = get_translate(get_option('site_name', 'WahyuTravel'));
+            $site_name = get_translate(get_option('site_name', 'Cahaya Global Travelindo'));
             $seo_separator_title = get_seo_title_separator();
             $title_tag = $site_name . ' ' . $seo_separator_title;
         }

@@ -5,9 +5,9 @@
 
 @section('content')
     <div class="installer-wrapper">
-        <h1 class="logo"><a href="https://booteam.co">WahyuTravel</a></h1>
+        <h1 class="logo"><a href="https://booteam.co">Cahaya Global Travelindo</a></h1>
         <div class="inner">
-            <p class="mb-4">Welcome to <b>WahyuTravel</b> installer page. Before getting started, we need some information on the database. You will need to know the following items before proceeding.</p>
+            <p class="mb-4">Welcome to <b>Cahaya Global Travelindo</b> installer page. Before getting started, we need some information on the database. You will need to know the following items before proceeding.</p>
 
             <ol class="mb-4">
                 <li>Database name</li>

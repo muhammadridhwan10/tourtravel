@@ -126,6 +126,28 @@ if (!function_exists('get_nav_by_id')) {
     }
 }
 
+if (!function_exists('gmz_localize_menu_url')) {
+    /*
+     * Menu items store absolute URLs. Links saved on a local dev host
+     * (127.0.0.1 / localhost) are mapped to the host currently serving the site.
+     */
+    function gmz_localize_menu_url($link)
+    {
+        $root = rtrim(url('/'), '/');
+        if (empty($link) || strpos($link, $root) === 0) {
+            return $link;
+        }
+        $parts = parse_url($link);
+        if (!empty($parts['host']) && in_array($parts['host'], ['127.0.0.1', 'localhost'])) {
+            $path = isset($parts['path']) ? ltrim($parts['path'], '/') : '';
+            $query = isset($parts['query']) ? '?' . $parts['query'] : '';
+            $fragment = isset($parts['fragment']) ? '#' . $parts['fragment'] : '';
+            return url($path) . $query . $fragment;
+        }
+        return $link;
+    }
+}
+
 if (!function_exists('get_normal_menu')) {
     function get_normal_menu($menu_items, $detph = 1, $is_submenu = false, $classes = '')
     {
@@ -140,6 +162,7 @@ if (!function_exists('get_normal_menu')) {
         $current_url = rtrim($current_url, '/');
 
         foreach ($menu_items as $k => $v) {
+            $v->url = gmz_localize_menu_url($v->url);
             $item_link = rtrim($v->url, '/');
             $class_current = '';
             if ($current_url == $item_link) {
@@ -185,6 +208,7 @@ if (!function_exists('get_main_menu')) {
         $current_url = rtrim($current_url, '/');
 
         foreach ($menu_items as $k => $v) {
+            $v->url = gmz_localize_menu_url($v->url);
             $item_link = rtrim($v->url, '/');
             $class_current = '';
             if ($current_url == $item_link) {

@@ -286,7 +286,7 @@
                             @endif
                             <tr>
                                 <td>{{__('Total amount')}}</td>
-                                <td>{{convert_price($order['total']) . '(Rp' . number_format($order['total']* env('KURS_DOLLAR_TO_RUPIAH')) . ')'}}</td>
+                                <td>{{convert_price($order['total']) . (current_currency('unit') != 'IDR' ? ' (Rp ' . number_format($order['total']* env('KURS_DOLLAR_TO_RUPIAH')) . ')' : '')}}</td>
                             </tr>
                             <tr>
                                 <td>{{__('Status')}}</td>

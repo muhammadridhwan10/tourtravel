@@ -11,6 +11,34 @@ if(!function_exists('get_attachment')) {
 	}
 }
 
+/*
+ * Media rows store an absolute URL and an absolute file path from the machine
+ * that uploaded them. Map files under storage/app/public to the current host
+ * and project folder so images keep working after moving the project.
+ */
+if(!function_exists('gmz_localize_media_url')) {
+	function gmz_localize_media_url( $url ) {
+		if ( preg_match( '#/storage/(\d{4}/\d{2}/\d{2}/[^/]+)$#', (string) $url, $m ) ) {
+			return asset( 'storage/' . $m[1] );
+		}
+
+		return $url;
+	}
+}
+
+if(!function_exists('gmz_localize_media_path')) {
+	function gmz_localize_media_path( $path ) {
+		if ( ! file_exists( $path ) && preg_match( '#storage[\\\\/]+app[\\\\/]+public[\\\\/]+(.+)$#', (string) $path, $m ) ) {
+			$local = storage_path( 'app/public/' . str_replace( '\\', '/', preg_replace( '#[\\\\/]+#', '/', $m[1] ) ) );
+			if ( file_exists( $local ) ) {
+				return $local;
+			}
+		}
+
+		return $path;
+	}
+}
+
 if(!function_exists('get_attachment_info')) {
 	function get_attachment_info( $attachment_id, $size = 'full', $default = true ) {
 		$attachment = get_attachment( $attachment_id );
@@ -37,7 +65,7 @@ if(!function_exists('get_attachment_url')) {
 		}
 
 		if ( $attachment ) {
-			$url = $attachment->media_url;
+			$url = gmz_localize_media_url( $attachment->media_url );
 			if ( \App::environment( 'production_ssl' ) ) {
 				$url = str_replace( 'http:', 'https:', $url );
 			}
@@ -48,7 +76,7 @@ if(!function_exists('get_attachment_url')) {
 			$url_info  = pathinfo( $media_url );
 			$url       = $url_info['dirname'];
 
-			$media_path = $attachment->media_path;
+			$media_path = gmz_localize_media_path( $attachment->media_path );
 			$path_info  = pathinfo( $media_path );
 			$name       = $path_info['filename'];
 			$extension  = $path_info['extension'];

@@ -65,7 +65,7 @@
                 </div>
                 <div class="col-lg-7 partner-form__right">
                     <div class="become-intro">
-                        <h3>{{__('Why partner on WahyuTravel?')}}</h3>
+                        <h3>{{__('Why partner on Cahaya Global Travelindo?')}}</h3>
                         <p>{{__('Join our community and start uploading your properties. We make it simple and secure to host travelers.')}}</p>
                     </div>
                 </div>

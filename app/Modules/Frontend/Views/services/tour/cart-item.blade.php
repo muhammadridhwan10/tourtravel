@@ -136,10 +136,12 @@
                 <span class="label">{{__('Total Amount')}}</span>
                 <span class="value">{{convert_price($cart['total'])}}</span>
             </li>
+            @if(current_currency('unit') != 'IDR')
             <li class="total">
                 <span class="label">{{__('')}}</span>
                 <span class="value">{{'Rp ' .number_format($cart['total'] * env('KURS_DOLLAR_TO_RUPIAH'))}}</span>
             </li>
+            @endif
         </ul>
     </div>
 </div>

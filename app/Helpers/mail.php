@@ -7,7 +7,7 @@ if(!function_exists('send_email')) {
 					$from = get_option( 'email_username');
 				}
 				if ( empty( $from_label ) ) {
-					$from_label = get_translate( get_option( 'site_name', 'WahyuTravel' ) );
+					$from_label = get_translate( get_option( 'site_name', 'Cahaya Global Travelindo' ) );
 				}
 				$message->from( $from, $from_label );
 				$message->subject( $subject );

@@ -66,6 +66,7 @@ Route::group([
     Route::get('blog', 'PostController@blogView')->name('blog');
     Route::get('category/{category_slug}', 'PostController@categoryView')->name('category');
     Route::get('tag/{tag_slug}', 'PostController@tagView')->name('tag');
+    Route::get('about-us', 'PageController@aboutUsView')->name('about-us');
     Route::get('contact-us', 'PageController@contactUsView')->name('contact-us');
     Route::post('contact-us', 'PageController@contactUsAction');
 

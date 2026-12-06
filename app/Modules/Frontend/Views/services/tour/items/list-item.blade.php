@@ -45,11 +45,13 @@
                     </div>
                     <a class="btn btn-primary tour-item__view-detail" href="{{get_tour_permalink($item->post_slug)}}">{{__('View Detail ')}}</a>
                 </div>
+                @if(current_currency('unit') != 'IDR')
                 <div class="d-flex justify-content-between align-items-center">
                     <div class="tour-item__price">
                         <span class="_retail">{{'Rp ' . number_format($item['adult_price'] *  env('KURS_DOLLAR_TO_RUPIAH'))}}</span>
                     </div>
                 </div>
+                @endif
             </div>
         </div>
     </div>

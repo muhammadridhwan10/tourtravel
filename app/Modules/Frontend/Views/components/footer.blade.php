@@ -20,7 +20,7 @@
             <div class="row">
                 @foreach($arr_widget_nav as $menu)
                     @if(isset($menu['items']['menu_id']) && has_nav($menu['items']['menu_id']))
-                    <div class="col-md-3">
+                    <div class="col-sm-6 col-lg-3 mb-4 mb-lg-0">
                         <div class="widget widget-nav">
                             <h4 class="widget__title">{{$menu['label']}}</h4>
                                 @php
@@ -30,6 +30,14 @@
                     </div>
                     @endif
                 @endforeach
+                @if(!empty(get_option('contact_phone')) || !empty(get_option('contact_email')) || !empty(get_option('contact_offices')))
+                    <div class="col-sm-12 col-lg-6 mb-4 mb-lg-0">
+                        <div class="widget widget-contact">
+                            <h4 class="widget__title">{{ __('Contact Us') }}</h4>
+                            @include('Frontend::components.contact-details', ['variant' => 'footer'])
+                        </div>
+                    </div>
+                @endif
                 {{-- @if(is_multi_language() || is_multi_currency())
                 <div class="col-md-3">
                     <div class="widget widget-select">
@@ -65,7 +73,7 @@
                 @if(!empty($copy_right))
                 {{ get_translate($copy_right) }}
                 @else
-                    ©{{date('Y')}} WahyuTravel - All rights reserved.
+                    ©{{date('Y')}} CahayaGlobalTravelindo - All rights reserved.
                 @endif
             </div>
             @php

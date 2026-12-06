@@ -27,6 +27,11 @@ class PageController extends Controller
         return response()->json($response);
     }
 
+    public function aboutUsView()
+    {
+        return view('Frontend::page.about-us');
+    }
+
     public function contactUsView()
     {
         return view('Frontend::page.contact-us');
