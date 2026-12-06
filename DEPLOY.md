@@ -67,7 +67,7 @@ Ekspor database terbaru dulu dari phpMyAdmin (XAMPP) → database `travelindo` �
 `travelindo.sql`, atau:
 
 ```powershell
-D:\xampp8.2\mysql\bin\mysqldump.exe -u root --single-transaction --default-character-set=utf8mb4 travelindo > D:\travelindo.sql
+D:\xampp8.2\mysql\bin\mysqldump.exe -u root --single-transaction --default-character-set=utf8mb4 --result-file=D:\travelindo.sql travelindo
 tar -czf D:\uploads.tar.gz storage/app app/Plugins/AuthorizeNetGateway/vendor app/Plugins/BluesnapGateway/vendor app/Plugins/BraintreeGateway/vendor app/Plugins/ICal/vendor app/Plugins/SkrillGateway/vendor
 scp D:\travelindo.sql D:\uploads.tar.gz deploy@103.55.36.199:~/
 ```
@@ -93,8 +93,17 @@ dnf -y install php-fpm php-cli php-mysqlnd php-mbstring php-xml php-gd php-zip p
 php -v                                            # PHP 8.2.x
 
 # PHP-FPM berjalan sebagai deploy (bukan root / apache), hemat RAM (VPS 2 GB dipakai 3 aplikasi)
-sed -i 's/^user = .*/user = deploy/; s/^group = .*/group = deploy/; s/^pm.max_children = .*/pm.max_children = 8/' /etc/php-fpm.d/www.conf
+sed -i 's/^user = .*/user = deploy/; s/^group = .*/group = deploy/; s/^pm.max_children = .*/pm.max_children = 8/; s/^pm.start_servers = .*/pm.start_servers = 2/; s/^pm.min_spare_servers = .*/pm.min_spare_servers = 1/; s/^pm.max_spare_servers = .*/pm.max_spare_servers = 3/' /etc/php-fpm.d/www.conf
 sed -i 's/^;\?expose_php.*/expose_php = Off/; s/^upload_max_filesize.*/upload_max_filesize = 20M/; s/^post_max_size.*/post_max_size = 20M/' /etc/php.ini
+# Folder session PHP bawaan milik grup apache → buat folder khusus deploy (bawaan tidak diubah: update OS bisa
+# mengembalikan izinnya). Tanpa ini: 500 "session_start(): ... Permission denied".
+mkdir -p /var/lib/php/session-deploy /var/lib/php/wsdlcache-deploy
+chown deploy:deploy /var/lib/php/session-deploy /var/lib/php/wsdlcache-deploy
+chmod 700 /var/lib/php/session-deploy /var/lib/php/wsdlcache-deploy
+semanage fcontext -a -e /var/lib/php/session /var/lib/php/session-deploy
+semanage fcontext -a -e /var/lib/php/wsdlcache /var/lib/php/wsdlcache-deploy
+restorecon -R /var/lib/php/session-deploy /var/lib/php/wsdlcache-deploy
+sed -i 's#^php_value\[session.save_path\].*#php_value[session.save_path]    = /var/lib/php/session-deploy#; s#^php_value\[soap.wsdl_cache_dir\].*#php_value[soap.wsdl_cache_dir]  = /var/lib/php/wsdlcache-deploy#' /etc/php-fpm.d/www.conf
 systemctl enable --now php-fpm
 
 # MariaDB hanya mendengarkan localhost
@@ -134,9 +143,15 @@ permission **Contents: Read-only**, beri tanggal kedaluwarsa.
 ```bash
 sudo mkdir -p /var/www/tourtravel && sudo chown deploy: /var/www/tourtravel
 git clone https://github.com/muhammadridhwan10/tourtravel.git /var/www/tourtravel
+ln -s /var/www/tourtravel ~/tourtravel            # jalan pintas: cd ~/tourtravel, sama seperti project lain
 ```
 
 Username = username GitHub, Password = **token**.
+
+> Kenapa bukan langsung `git clone` di `~` seperti Visi Mandiri & Cakra? Kedua project itu aplikasi Node: Nginx hanya
+> meneruskan ke port 3000/3001, tidak pernah membaca file di folder project. Laravel berbeda: Nginx harus membaca
+> file di `public/` secara langsung, dan di AlmaLinux (SELinux + izin `/home/deploy` 700) Nginx diblokir membaca isi
+> `/home` → hasilnya 403 / 404. Folder `/var/www` memang disiapkan untuk itu. Pemiliknya tetap user `deploy`.
 
 ### 4.2 File upload
 
@@ -148,44 +163,44 @@ ls storage/app/public | head                      # harus ada isinya
 
 ### 4.3 `.env`
 
-Buka `.env` di laptop, salin isinya, lalu di VPS:
+Kirim `.env` dari laptop (PowerShell):
+
+```powershell
+scp D:\xampp8.2\htdocs\wahyutravel_xendit\.env deploy@103.55.36.199:/var/www/tourtravel/.env
+```
+
+Lalu di VPS ubah nilainya untuk produksi (sesi SSH yang sama dengan bagian 3, karena memakai `$DBPW`):
 
 ```bash
 cd /var/www/tourtravel
-nano .env          # klik kanan = tempel → Ctrl+O, Enter, Ctrl+X
-```
-
-Lalu **ubah** baris berikut (yang lain, terutama `APP_KEY` dan `KURS_DOLLAR_TO_RUPIAH`, biarkan sama):
-
-```
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://cahayaglobaltravelindo.com
-DB_HOST=localhost
-DB_DATABASE=travelindo
-DB_USERNAME=travel
-DB_PASSWORD=<isi dari $DBPW>
-QUEUE_CONNECTION=sync
-SESSION_SECURE_COOKIE=true
+sed -i 's/\r$//' .env && sed -i -e '$a\' .env      # buang CRLF Windows & pastikan ada baris baru di akhir file
+setenv() { sed -i "/^$1\s*=/d" .env; echo "$1=$2" >> .env; }
+setenv APP_ENV production
+setenv APP_DEBUG false
+setenv APP_URL https://cahayaglobaltravelindo.com
+setenv DB_HOST localhost
+setenv DB_PORT 3306
+setenv DB_DATABASE travelindo
+setenv DB_USERNAME travel
+setenv DB_PASSWORD "$DBPW"
+setenv QUEUE_CONNECTION sync
+setenv SESSION_SECURE_COOKIE true
+chmod 600 .env
+grep -E '^(APP_ENV|APP_DEBUG|APP_URL|DB_USERNAME|KURS)' .env      # cek ulang, tiap nilai di barisnya sendiri
+php artisan tinker --execute="var_dump(env('KURS_DOLLAR_TO_RUPIAH'));"   # harus angka, mis. string(5) "15500"
 ```
 
 - `APP_DEBUG=false` **wajib**: bila `true`, halaman error menampilkan password database & kunci API.
 - `APP_KEY` **jangan** diganti / jangan `key:generate`: data terenkripsi & sesi lama jadi tidak terbaca.
 - `QUEUE_CONNECTION=sync`: tidak ada worker antrean di server, jadi job dijalankan langsung.
-- Isi `DB_PASSWORD` tanpa mengetik manual: `sed -i "s#^DB_PASSWORD=.*#DB_PASSWORD=$DBPW#" .env`
-
-```bash
-chmod 600 .env
-grep -E '^(APP_ENV|APP_DEBUG|APP_URL|DB_USERNAME)' .env     # cek ulang
-```
 
 ### 4.4 Install & izin folder
 
 ```bash
 cd /var/www/tourtravel
-composer install --no-dev --optimize-autoloader
+composer install --no-dev --optimize-autoloader --ignore-platform-req=php
 rm -f public/storage && php artisan storage:link
-php artisan plugin:link
+mkdir -p public/plugins && php artisan plugin:link
 php artisan view:cache                            # JANGAN config:cache / route:cache (lihat bagian 0)
 
 chmod -R u+rwX storage bootstrap/cache
@@ -320,7 +335,7 @@ Di laptop: commit & `git push`. Lalu di VPS:
 ```bash
 cd /var/www/tourtravel
 git pull
-composer install --no-dev --optimize-autoloader
+composer install --no-dev --optimize-autoloader --ignore-platform-req=php
 php artisan migrate --force                       # hanya bila ada file baru di database/migrations
 php artisan view:clear && php artisan view:cache
 sudo systemctl reload php-fpm

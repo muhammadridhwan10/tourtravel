@@ -8,7 +8,6 @@ vendor/*
 public/storage/
 public/plugins/
 public/themes/
-public/html/assets/css/
 node_modules/
 app/Plugins/BluesnapGateway/vendor/
 app/Plugins/BraintreeGateway/vendor/
