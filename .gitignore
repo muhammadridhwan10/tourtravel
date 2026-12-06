@@ -8,8 +8,6 @@ vendor/*
 public/storage/
 public/plugins/
 public/themes/
-composer.lock
-public/css/
 public/html/assets/css/
 node_modules/
 app/Plugins/BluesnapGateway/vendor/
@@ -17,3 +15,8 @@ app/Plugins/BraintreeGateway/vendor/
 app/Plugins/SkrillGateway/vendor/
 app/Plugins/AuthorizeNetGateway/vendor/
 app/Plugins/ICal/vendor/
+
+# Dump database & backup: berisi data pelanggan, jangan pernah di-commit
+/*.sql
+/*.sql.bak
+*.tar.gz
